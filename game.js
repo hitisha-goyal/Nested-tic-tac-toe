@@ -39,8 +39,14 @@ function boardFull(cells) {
   return cells.every((c) => c !== null);
 }
 
+function boardStatus(cells, stored) {
+  if (stored !== null) return stored;
+  return boardWinner(cells);
+}
+
 function boardPlayable(cells, result) {
-  return result === null && !boardFull(cells);
+  const status = boardStatus(cells, result);
+  return status === null;
 }
 
 class UltimateGame {
@@ -81,8 +87,9 @@ class UltimateGame {
     const player = this.current;
     this.boards[boardIndex][cellIndex] = player;
 
-    if (!this.boardResults[boardIndex]) {
-      this.boardResults[boardIndex] = boardWinner(this.boards[boardIndex]);
+    const miniOutcome = boardWinner(this.boards[boardIndex]);
+    if (miniOutcome !== null) {
+      this.boardResults[boardIndex] = miniOutcome;
     }
 
     this.winner = metaWinner(this.boardResults);
@@ -114,6 +121,7 @@ function boardLabel(i) {
 
 function render() {
   const legal = new Set(game.legalBoards());
+  const anyBoard = legal.size > 1 && game.requiredBoard === null;
   metaEl.innerHTML = "";
 
   for (let b = 0; b < 9; b++) {
@@ -122,11 +130,13 @@ function render() {
     mini.setAttribute("role", "group");
     mini.setAttribute("aria-label", boardLabel(b));
 
-    const res = game.boardResults[b];
+    const res =
+      game.boardResults[b] ?? boardWinner(game.boards[b]);
     if (res === "X") mini.classList.add("won-x");
     else if (res === "O") mini.classList.add("won-o");
     else if (res === "draw") mini.classList.add("drawn");
     if (legal.has(b)) mini.classList.add("active");
+    else if (!game.winner && res === null) mini.classList.add("inactive");
 
     for (let c = 0; c < 9; c++) {
       const btn = document.createElement("button");
@@ -160,6 +170,21 @@ function render() {
 
       mini.appendChild(btn);
     }
+
+    if (res === "X" || res === "O") {
+      const overlay = document.createElement("div");
+      overlay.className = `board-overlay overlay-${res.toLowerCase()}`;
+      overlay.textContent = res;
+      overlay.setAttribute("aria-hidden", "true");
+      mini.appendChild(overlay);
+    } else if (res === "draw") {
+      const overlay = document.createElement("div");
+      overlay.className = "board-overlay overlay-draw";
+      overlay.textContent = "═";
+      overlay.setAttribute("aria-hidden", "true");
+      mini.appendChild(overlay);
+    }
+
     metaEl.appendChild(mini);
   }
 
@@ -185,8 +210,8 @@ function render() {
     const legalBoards = game.legalBoards();
     if (legalBoards.length === 1 && game.requiredBoard === legalBoards[0]) {
       constraintLabel.textContent = `Must play in mini-board ${legalBoards[0] + 1}`;
-    } else if (legalBoards.length === 9) {
-      constraintLabel.textContent = "Play anywhere";
+    } else if (anyBoard || legalBoards.length === 9) {
+      constraintLabel.textContent = "Play on any highlighted mini-board";
     } else {
       constraintLabel.textContent = "Play on any highlighted board";
     }

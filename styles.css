@@ -89,6 +89,7 @@ body {
 }
 
 .mini-board {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
@@ -112,8 +113,42 @@ body {
   background: color-mix(in srgb, var(--o) 35%, var(--line));
 }
 
+.mini-board.inactive {
+  opacity: 0.45;
+  filter: saturate(0.7);
+}
+
 .mini-board.drawn {
-  opacity: 0.65;
+  opacity: 0.75;
+}
+
+.mini-board .board-overlay {
+  position: absolute;
+  inset: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--radius) - 2px);
+  background: rgba(15, 20, 25, 0.55);
+  pointer-events: none;
+  font-size: clamp(2rem, 14vw, 3.5rem);
+  font-weight: 700;
+  opacity: 0.92;
+  z-index: 1;
+}
+
+.mini-board .board-overlay.overlay-x {
+  color: var(--x);
+}
+
+.mini-board .board-overlay.overlay-o {
+  color: var(--o);
+}
+
+.mini-board .board-overlay.overlay-draw {
+  color: var(--muted);
+  font-size: clamp(1.25rem, 8vw, 2rem);
+  letter-spacing: -0.05em;
 }
 
 .cell {
@@ -150,9 +185,14 @@ body {
   cursor: default;
 }
 
-.cell:disabled {
+.cell:disabled:not(.taken) {
   cursor: not-allowed;
   opacity: 0.35;
+}
+
+.cell.taken:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
 .cell.legal:not(.taken) {
