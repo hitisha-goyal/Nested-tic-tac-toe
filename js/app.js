@@ -4,10 +4,12 @@ import { renderBoard, statusText } from "./board-ui.js";
 
 const screens = {
   setup: document.getElementById("screen-setup"),
-  auth: document.getElementById("screen-auth"),
   lobby: document.getElementById("screen-lobby"),
   room: document.getElementById("screen-room"),
 };
+
+const lobbyAuth = document.getElementById("lobby-auth");
+const lobbyPlay = document.getElementById("lobby-play");
 
 const els = {
   setupMsg: document.getElementById("setup-message"),
@@ -58,6 +60,11 @@ function showScreen(name) {
 function showSetupMessage(msg) {
   if (els.setupMsg) els.setupMsg.textContent = msg;
   showScreen("setup");
+}
+
+function setLobbySignedIn(signedIn) {
+  if (lobbyAuth) lobbyAuth.hidden = signedIn;
+  if (lobbyPlay) lobbyPlay.hidden = !signedIn;
 }
 
 function parseDbState(raw) {
@@ -446,7 +453,8 @@ async function onSession(user) {
   if (!user) {
     profile = null;
     leaveRoom();
-    showScreen("auth");
+    setLobbySignedIn(false);
+    showScreen("lobby");
     return;
   }
   els.authError && (els.authError.textContent = "");
@@ -454,6 +462,7 @@ async function onSession(user) {
   if (els.userBadge) {
     els.userBadge.textContent = profile?.display_name ?? user.email;
   }
+  setLobbySignedIn(true);
   const savedRoom = sessionStorage.getItem("roomId");
   showScreen("lobby");
   if (savedRoom) {
@@ -479,7 +488,10 @@ async function init() {
     data: { session },
   } = await supabase.auth.getSession();
   if (session?.user) await onSession(session.user);
-  else showScreen("auth");
+  else {
+    setLobbySignedIn(false);
+    showScreen("lobby");
+  }
 
   supabase.auth.onAuthStateChange((_event, session) => {
     onSession(session?.user ?? null);

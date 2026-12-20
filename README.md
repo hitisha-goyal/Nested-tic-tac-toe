@@ -11,17 +11,24 @@ Ultimate (nested) tic tac toe in the browser: nine 3×3 mini-boards on one meta 
 
 1. Sign up / sign in at [supabase.com](https://supabase.com) (GitHub works).
 2. Create an access token: [Account → Access Tokens](https://supabase.com/dashboard/account/tokens).
-3. In PowerShell from the repo root:
+3. From the repo root (any OS; requires [Node.js](https://nodejs.org)):
 
-```powershell
-$env:SUPABASE_ACCESS_TOKEN = "sbp_your_token_here"
-.\scripts\provision-supabase.ps1
+```bash
+# macOS / Linux / Git Bash
+export SUPABASE_ACCESS_TOKEN="sbp_your_token_here"
+node scripts/provision-supabase.mjs
+```
+
+```bat
+REM Windows Command Prompt
+set SUPABASE_ACCESS_TOKEN=sbp_your_token_here
+node scripts\provision-supabase.mjs
 ```
 
 This creates the **`nested-tic-tac-toe`** project (region `ap-south-1` by default), runs migrations, and writes **`js/config.js`**.
 
 4. In the Supabase dashboard → **Authentication → Email**: enable Email; for testing you can disable **Confirm email**.
-5. Commit **`js/config.js`** if you want GitHub Pages to connect (anon key is public by design).
+5. **`js/config.js`** is committed for GitHub Pages (anon/publishable key is public by design). For a different project, edit that file locally.
 
 ### Option B — manual
 
@@ -43,7 +50,7 @@ Open `http://localhost:3000` for the lobby, or `solo.html` for practice.
 
 ## GitHub Pages
 
-Push the repo, enable **Settings → Pages → `main` / root**, and **commit `js/config.js`** with your Supabase URL and anon key so the hosted site can connect.
+Push the repo and enable **Settings → Pages → `main` / root**. The hosted site uses **`js/config.js`** for Supabase.
 
 Live site: [hitisha-goyal.github.io/Nested-tic-tac-toe/](https://hitisha-goyal.github.io/Nested-tic-tac-toe/)
 

@@ -29,45 +29,49 @@
         <p id="setup-message" class="muted"></p>
       </section>
 
-      <section id="screen-auth" class="screen panel" hidden>
-        <div class="tabs">
-          <button type="button" id="tab-sign-in" class="tab active">Sign in</button>
-          <button type="button" id="tab-sign-up" class="tab">Sign up</button>
-        </div>
-        <p id="auth-error" class="error" role="alert"></p>
-        <form id="sign-in-form" class="stack">
-          <label>Email <input name="email" type="email" required autocomplete="email" /></label>
-          <label>Password <input name="password" type="password" required autocomplete="current-password" /></label>
-          <button type="submit" class="btn btn-primary">Sign in</button>
-        </form>
-        <form id="sign-up-form" class="stack" hidden>
-          <label>Display name <input name="display_name" required minlength="2" maxlength="32" /></label>
-          <label>Email <input name="email" type="email" required autocomplete="email" /></label>
-          <label>Password <input name="password" type="password" required minlength="6" autocomplete="new-password" /></label>
-          <button type="submit" class="btn btn-primary">Create account</button>
-        </form>
-      </section>
-
       <section id="screen-lobby" class="screen panel" hidden>
-        <div class="lobby-top">
-          <span id="user-badge" class="user-badge"></span>
-          <button type="button" id="sign-out" class="btn btn-ghost">Sign out</button>
+        <div id="lobby-auth" class="card lobby-auth">
+          <h2>Sign in to play online</h2>
+          <p class="muted">Create a room or join with a friend’s code after you sign in.</p>
+          <div class="tabs">
+            <button type="button" id="tab-sign-in" class="tab active">Sign in</button>
+            <button type="button" id="tab-sign-up" class="tab">Sign up</button>
+          </div>
+          <p id="auth-error" class="error" role="alert"></p>
+          <form id="sign-in-form" class="stack">
+            <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+            <label>Password <input name="password" type="password" required autocomplete="current-password" /></label>
+            <button type="submit" class="btn btn-primary">Sign in</button>
+          </form>
+          <form id="sign-up-form" class="stack" hidden>
+            <label>Display name <input name="display_name" required minlength="2" maxlength="32" /></label>
+            <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+            <label>Password <input name="password" type="password" required minlength="6" autocomplete="new-password" /></label>
+            <button type="submit" class="btn btn-primary">Create account</button>
+          </form>
         </div>
-        <p id="lobby-error" class="error" role="alert"></p>
-        <div class="lobby-grid">
-          <div class="card">
+
+        <div id="lobby-play" hidden>
+          <div class="lobby-top">
+            <span id="user-badge" class="user-badge"></span>
+            <button type="button" id="sign-out" class="btn btn-ghost">Sign out</button>
+          </div>
+          <p id="lobby-error" class="error" role="alert"></p>
+          <div class="lobby-grid">
+            <div class="card">
             <h2>Create room</h2>
             <p class="muted">You get a 6-character code to share.</p>
             <button type="button" id="create-room" class="btn btn-primary">Create room</button>
-          </div>
-          <div class="card">
-            <h2>Join room</h2>
-            <form id="join-room-form" class="stack">
-              <label>Room code
-                <input id="join-code" maxlength="6" placeholder="ABC123" required pattern="[A-Za-z0-9]{4,6}" />
-              </label>
-              <button type="submit" class="btn btn-primary">Join</button>
-            </form>
+            </div>
+            <div class="card">
+              <h2>Join room</h2>
+              <form id="join-room-form" class="stack">
+                <label>Room code
+                  <input id="join-code" maxlength="6" placeholder="ABC123" required pattern="[A-Za-z0-9]{4,6}" />
+                </label>
+                <button type="submit" class="btn btn-primary">Join</button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
