@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nested Tic Tac Toe</title>
+    <title>Nested Tic Tac Toe — Play Online</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,37 +13,114 @@
     />
   </head>
   <body>
-    <div class="app">
+    <div class="app app-wide">
       <header class="header">
         <h1>Nested Tic Tac Toe</h1>
         <p class="tagline">
-          Win three small boards in a row on the big grid. Your move sends your opponent to the matching mini-board.
+          Sign in, share a room code, and play online. History and leaderboard stay in the room.
+        </p>
+        <p class="header-links">
+          <a href="solo.html">Same-device practice mode</a>
         </p>
       </header>
 
-      <div class="status-bar" role="status" aria-live="polite">
-        <span id="turn-label" class="turn">X's turn</span>
-        <span id="constraint-label" class="constraint"></span>
-      </div>
+      <section id="screen-setup" class="screen panel" hidden>
+        <h2>Configure Supabase</h2>
+        <p id="setup-message" class="muted"></p>
+      </section>
 
-      <div id="meta-board" class="meta-board" aria-label="Ultimate tic tac toe board"></div>
+      <section id="screen-auth" class="screen panel" hidden>
+        <div class="tabs">
+          <button type="button" id="tab-sign-in" class="tab active">Sign in</button>
+          <button type="button" id="tab-sign-up" class="tab">Sign up</button>
+        </div>
+        <p id="auth-error" class="error" role="alert"></p>
+        <form id="sign-in-form" class="stack">
+          <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+          <label>Password <input name="password" type="password" required autocomplete="current-password" /></label>
+          <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+        <form id="sign-up-form" class="stack" hidden>
+          <label>Display name <input name="display_name" required minlength="2" maxlength="32" /></label>
+          <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+          <label>Password <input name="password" type="password" required minlength="6" autocomplete="new-password" /></label>
+          <button type="submit" class="btn btn-primary">Create account</button>
+        </form>
+      </section>
 
-      <div class="actions">
-        <button type="button" id="new-game" class="btn">New game</button>
-      </div>
+      <section id="screen-lobby" class="screen panel" hidden>
+        <div class="lobby-top">
+          <span id="user-badge" class="user-badge"></span>
+          <button type="button" id="sign-out" class="btn btn-ghost">Sign out</button>
+        </div>
+        <p id="lobby-error" class="error" role="alert"></p>
+        <div class="lobby-grid">
+          <div class="card">
+            <h2>Create room</h2>
+            <p class="muted">You get a 6-character code to share.</p>
+            <button type="button" id="create-room" class="btn btn-primary">Create room</button>
+          </div>
+          <div class="card">
+            <h2>Join room</h2>
+            <form id="join-room-form" class="stack">
+              <label>Room code
+                <input id="join-code" maxlength="6" placeholder="ABC123" required pattern="[A-Za-z0-9]{4,6}" />
+              </label>
+              <button type="submit" class="btn btn-primary">Join</button>
+            </form>
+          </div>
+        </div>
+      </section>
 
-      <p id="result" class="result" hidden></p>
+      <section id="screen-room" class="screen" hidden>
+        <div class="panel room-panel">
+          <div class="room-top">
+            <div>
+              <p class="label">Room code</p>
+              <p id="room-code-display" class="room-code"></p>
+            </div>
+            <div class="room-top-actions">
+              <span id="my-mark" class="my-mark"></span>
+              <button type="button" id="leave-room" class="btn btn-ghost">Leave</button>
+            </div>
+          </div>
+          <p id="room-waiting" class="banner">Waiting for another player to join with this code…</p>
+          <ul id="room-players" class="player-list"></ul>
+          <p id="room-error" class="error" role="alert"></p>
 
-      <details class="rules">
-        <summary>How to play</summary>
-        <ul>
-          <li>Play on a 3×3 grid of 3×3 boards (9 mini-boards).</li>
-          <li>Where you play inside a mini-board decides which mini-board your opponent must use next.</li>
-          <li>If that board is finished or full, they may play anywhere on an active board.</li>
-          <li>Win a mini-board with three in a row; win the game with three mini-boards in a row on the meta grid.</li>
-        </ul>
-      </details>
+          <div class="status-bar" role="status" aria-live="polite">
+            <span id="turn-label" class="turn">—</span>
+            <span id="constraint-label" class="constraint"></span>
+          </div>
+          <div id="meta-board" class="meta-board" aria-label="Ultimate tic tac toe board"></div>
+          <div class="actions">
+            <button type="button" id="rematch-btn" class="btn" hidden>Rematch</button>
+          </div>
+          <p id="result" class="result" hidden></p>
+        </div>
+
+        <div class="panel side-panel">
+          <h2>Room leaderboard</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Player</th><th>W</th><th>L</th><th>D</th></tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+          <h2>Match history</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>When</th><th>X</th><th>O</th><th>Result</th></tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
-    <script src="game.js"></script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>

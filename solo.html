@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nested Tic Tac Toe — Practice</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Nested Tic Tac Toe</h1>
+        <p class="tagline">
+          Practice on one device (X and O alternate). For online play, use
+          <a href="index.html">the room lobby</a>.
+        </p>
+      </header>
+
+      <div class="status-bar" role="status" aria-live="polite">
+        <span id="turn-label" class="turn">X's turn</span>
+        <span id="constraint-label" class="constraint"></span>
+      </div>
+
+      <div id="meta-board" class="meta-board" aria-label="Ultimate tic tac toe board"></div>
+
+      <div class="actions">
+        <button type="button" id="new-game" class="btn">New game</button>
+      </div>
+
+      <p id="result" class="result" hidden></p>
+
+      <details class="rules">
+        <summary>How to play</summary>
+        <ul>
+          <li>Play on a 3×3 grid of 3×3 boards (9 mini-boards).</li>
+          <li>Where you play inside a mini-board decides which mini-board your opponent must use next.</li>
+          <li>If that board is finished or full, they may play anywhere on an active board.</li>
+          <li>Win a mini-board with three in a row; win the game with three mini-boards in a row on the meta grid.</li>
+        </ul>
+      </details>
+    </div>
+    <script type="module" src="js/solo.js"></script>
+  </body>
+</html>
