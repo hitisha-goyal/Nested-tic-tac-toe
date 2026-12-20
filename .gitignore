@@ -2,3 +2,4 @@
 Thumbs.db
 *.log
 js/config.js
+.supabase-db-password.local

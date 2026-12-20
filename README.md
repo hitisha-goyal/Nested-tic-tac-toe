@@ -7,19 +7,29 @@ Ultimate (nested) tic tac toe in the browser: nine 3×3 mini-boards on one meta 
 
 ## Supabase setup (online play)
 
-1. Create a project at [supabase.com](https://supabase.com).
-2. **Authentication → Providers → Email** — enable Email, and for testing you may disable “Confirm email”.
-3. **SQL → New query** — paste and run [`supabase/schema.sql`](supabase/schema.sql).
-4. **Database → Publications** — confirm `active_games`, `room_members`, `game_history`, and `room_leaderboard` are in the `supabase_realtime` publication (the script adds them).
-5. **Project Settings → API** — copy **Project URL** and **anon public** key.
-6. Copy [`js/config.example.js`](js/config.example.js) to `js/config.js` and paste your values:
+### Option A — automated (recommended)
 
-```js
-export const SUPABASE_URL = "https://xxxx.supabase.co";
-export const SUPABASE_ANON_KEY = "eyJ...";
+1. Sign up / sign in at [supabase.com](https://supabase.com) (GitHub works).
+2. Create an access token: [Account → Access Tokens](https://supabase.com/dashboard/account/tokens).
+3. In PowerShell from the repo root:
+
+```powershell
+$env:SUPABASE_ACCESS_TOKEN = "sbp_your_token_here"
+.\scripts\provision-supabase.ps1
 ```
 
-The anon key is safe to use in the browser; game rules are enforced in Postgres (`play_move` RPC).
+This creates the **`nested-tic-tac-toe`** project (region `ap-south-1` by default), runs migrations, and writes **`js/config.js`**.
+
+4. In the Supabase dashboard → **Authentication → Email**: enable Email; for testing you can disable **Confirm email**.
+5. Commit **`js/config.js`** if you want GitHub Pages to connect (anon key is public by design).
+
+### Option B — manual
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Run [`supabase/schema.sql`](supabase/schema.sql) in **SQL → New query** (or `npx supabase link` + `npx supabase db push` after linking).
+3. Copy [`js/config.example.js`](js/config.example.js) → `js/config.js` with your **URL** and **anon** key.
+
+Game rules are enforced in Postgres (`play_move` RPC).
 
 ## Run locally
 
