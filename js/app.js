@@ -419,11 +419,13 @@ function bindEvents() {
     e.preventDefault();
     els.authError.textContent = "";
     const fd = new FormData(e.target);
+    const emailRedirectTo = `${window.location.origin}${window.location.pathname}`;
     const { error } = await supabase.auth.signUp({
       email: fd.get("email"),
       password: fd.get("password"),
       options: {
         data: { display_name: fd.get("display_name") },
+        emailRedirectTo,
       },
     });
     if (error) els.authError.textContent = error.message;
